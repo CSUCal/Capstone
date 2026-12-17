@@ -27,7 +27,6 @@ COOKING_INGREDIENTS = {
     "pasta": 100,
     "salt": 288,
     "pepper": 96,
-    "herb": 30,
 }
 
 WEIGHT_TO_GRAMS = {
