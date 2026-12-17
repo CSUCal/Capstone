@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Study Planner | Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 text-center">
+    <p class="text-accent text-uppercase fw-bold">Plan with purpose</p>
+    <h1 class="display-5 fw-bold">Study Planner</h1>
+    <p class="lead">A Study Planner made with ChatGPT Codex for Connor A.'s Capstone Project in CIS 2020</p>
+    <p class="mb-4">Planning for school is the best way to ensure your workload stays managable, let's get started today!</p>
+    <a class="btn btn-accent btn-lg px-4" href="{{ url_for('schedule') }}">Start planning</a>
+</section>
+<div class="row g-4 mt-4">
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">Add your week</h2><p class="small-muted mb-0">Record classes, work shifts, and homework deadlines with estimated work time.</p></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">See the calendar</h2><p class="small-muted mb-0">View your commitments in one weekly layout with colors for each category.</p></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">Find study time</h2><p class="small-muted mb-0">Compare your daily workload and find the days with the most room to study.</p></div></div>
+</div>
+<div class="text-center mt-5"><a class="btn btn-outline-light" href="{{ url_for('thank_you') }}">Professor Johal</a></div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Study Planner | Add schedule{% endblock %}
+{% block content %}
+<div class="row g-4"><div class="col-lg-8"><h1>Add to your schedule</h1><p class="small-muted">Choose what you are adding first, and the form will show the information needed for that type.</p>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="card p-4">
+    <label class="form-label" for="event_type">What are you adding?</label>
+    <select class="form-select mb-4" id="event_type" name="event_type" required>
+        <option value="">Choose one to begin</option>
+        {% for key, label in event_types.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+
+    <div id="eventFields" class="d-none">
+        <label class="form-label" for="title">Name</label>
+        <input class="form-control mb-3" id="title" name="title" placeholder="Example: Biology lecture">
+        <label class="form-label" for="recurrence">Schedule type</label>
+        <select class="form-select mb-3" id="recurrence" name="recurrence">
+            <option value="recurring">Recurring every week</option>
+            <option value="one_time">One-time event</option>
+        </select>
+        <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="day">Day</label><select class="form-select" id="day" name="day">{% for day in days %}<option>{{ day }}</option>{% endfor %}</select></div>
+            <div class="col-md-3" id="startGroup"><label class="form-label" for="start">Starts</label><input class="form-control" id="start" name="start" type="time"></div>
+            <div class="col-md-3"><label class="form-label" id="endLabel" for="end">Ends</label><input class="form-control" id="end" name="end" type="time"></div>
+        </div>
+        <label class="form-label mt-3" for="location">Location <span class="small-muted">(optional)</span></label>
+        <input class="form-control mb-3" id="location" name="location" placeholder="Room, building, or workplace">
+        <div class="row g-3">
+            <div class="col-md-6" id="dateGroup"><label class="form-label" for="event_date">Date <span class="small-muted">(one-time events)</span></label><input class="form-control" id="event_date" name="event_date" type="date"></div>
+            <div class="col-md-6" id="hoursGroup"><label class="form-label" for="work_hours">Estimated work time in hours <span class="small-muted">(homework)</span></label><input class="form-control" id="work_hours" name="work_hours" type="number" min="0" step="0.5" value="0"></div>
+        </div>
+        <button class="btn btn-accent mt-4" type="submit">Save item</button>
+    </div>
+</form></div><div class="col-lg-4"><div class="card p-4 mt-lg-5"><h2 class="h5">How it works</h2><p class="small-muted mb-0">Classes and work can repeat weekly. Homework can be saved as a one-time deadline, with an estimated number of hours to complete it.</p></div></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const typeSelect = document.getElementById('event_type');
+const eventFields = document.getElementById('eventFields');
+const titleInput = document.getElementById('title');
+const dayInput = document.getElementById('day');
+const startGroup = document.getElementById('startGroup');
+const startInput = document.getElementById('start');
+const endLabel = document.getElementById('endLabel');
+const endInput = document.getElementById('end');
+const hoursGroup = document.getElementById('hoursGroup');
+const workHours = document.getElementById('work_hours');
+const recurrence = document.getElementById('recurrence');
+const dateGroup = document.getElementById('dateGroup');
+const eventDate = document.getElementById('event_date');
+
+function refreshForm() {
+    const type = typeSelect.value;
+    const homework = type === 'homework';
+    const oneTime = recurrence.value === 'one_time';
+    eventFields.classList.toggle('d-none', !type);
+    titleInput.required = Boolean(type);
+    dayInput.required = Boolean(type);
+    startGroup.classList.toggle('d-none', homework);
+    startInput.required = Boolean(type) && !homework;
+    endLabel.textContent = homework ? 'Due time' : 'Ends';
+    endInput.required = Boolean(type);
+    hoursGroup.classList.toggle('d-none', !homework);
+    workHours.required = homework;
+    dateGroup.classList.toggle('d-none', !oneTime);
+    eventDate.required = oneTime;
+}
+
+typeSelect.addEventListener('change', refreshForm);
+recurrence.addEventListener('change', refreshForm);
+refreshForm();
+</script>{% endblock %}
