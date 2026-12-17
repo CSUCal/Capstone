@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Cooking Converter | Metric Mixer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-4">
+            <h1>Cooking Converter</h1>
+            <p class="lead">Convert common recipe measurements between grams, cups, and tablespoons.</p>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="ingredient" class="form-label">Ingredient</label>
+                        <select id="ingredient" class="form-select" name="ingredient">
+                            {% for name in ingredients %}<option value="{{ name }}" {% if name == ingredient %}selected{% endif %}>{{ name|title }}{% if name == 'herb' %}*{% endif %}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label for="cooking-value" class="form-label">Amount</label>
+                            <input id="cooking-value" class="form-control" type="number" step="any" min="0" name="value" value="{{ value }}" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="cooking-from" class="form-label" data-system-label="from">From: Metric</label>
+                            <select id="cooking-from" class="form-select" name="from_unit">
+                                {% for unit in units %}<option value="{{ unit }}" data-system="{{ unit_systems[unit] }}" {% if unit == from_unit %}selected{% endif %}>{{ unit|title }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-1 text-center">
+                            <button type="button" class="btn btn-outline-primary" data-switch-form title="Switch units">↔</button>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="cooking-to" class="form-label" data-system-label="to">To: Imperial</label>
+                            <select id="cooking-to" class="form-select" name="to_unit">
+                                {% for unit in units %}<option value="{{ unit }}" data-system="{{ unit_systems[unit] }}" {% if unit == to_unit %}selected{% endif %}>{{ unit|title }}</option>{% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4" type="submit">Convert cooking measurement</button>
+                </form>
+                <p class="text-secondary small mt-4 mb-0">Disclaimer: grams measure weight, while cups and tablespoons measure volume. These results are estimates based on the selected ingredient and are meant to help cooks adapt a metric recipe in an imperial-measurement household.<br><span>*Generalized for various herbs commonly found in kitchens.</span></p>
+                {% if result %}<div class="alert alert-success mt-4 mb-0"><strong>{{ result }}</strong></div>{% endif %}
+                {% if error %}<div class="alert alert-danger mt-4 mb-0">{{ error }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

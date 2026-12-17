@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Temperature | Metric Mixer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="text-center mb-4"><h1>Temperature Converter</h1><p class="lead">Switch between Celsius and Fahrenheit.</p></div>
+    <div class="card shadow-sm border-0"><div class="card-body p-4">
+        <form method="post">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5"><label for="temperature-value" class="form-label">Temperature</label><input id="temperature-value" class="form-control" type="number" step="any" name="value" value="{{ value }}" required></div>
+                <div class="col-md-3"><input type="hidden" name="from_unit" value="{{ from_unit }}"><div class="form-control-plaintext fw-semibold" data-unit-label="from">{{ from_unit }}</div></div>
+                <div class="col-md-1 text-center"><button type="button" class="btn btn-outline-primary" data-switch-form title="Switch units">↔</button></div>
+                <div class="col-md-3"><input type="hidden" name="to_unit" value="{{ to_unit }}"><div class="form-control-plaintext fw-semibold" data-unit-label="to">{{ to_unit }}</div></div>
+            </div>
+            <button class="btn btn-primary w-100 mt-4" type="submit">Convert temperature</button>
+        </form>
+        {% if result %}<div class="alert alert-success mt-4 mb-0"><strong>{{ result }}</strong></div>{% endif %}
+        {% if error %}<div class="alert alert-danger mt-4 mb-0">{{ error }}</div>{% endif %}
+    </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Weight | Metric Mixer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="text-center mb-4"><h1>Weight Converter</h1><p class="lead">Convert weights between metric and imperial units.</p></div>
+    <div class="card shadow-sm border-0"><div class="card-body p-4">
+        <form method="post">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5"><label for="weight-value" class="form-label">Amount</label><input id="weight-value" class="form-control" type="number" step="any" min="0" name="value" value="{{ value }}" required></div>
+                <div class="col-md-3"><label for="weight-from" class="form-label" data-system-label="from">From: Metric</label><select id="weight-from" class="form-select" name="from_unit">{% for unit in units %}<option value="{{ unit }}" data-system="{{ unit_systems[unit] }}" {% if unit == from_unit %}selected{% endif %}>{{ unit|title }}</option>{% endfor %}</select></div>
+                <div class="col-md-1 text-center"><button type="button" class="btn btn-outline-primary" data-switch-form title="Switch units">↔</button></div>
+                <div class="col-md-3"><label for="weight-to" class="form-label" data-system-label="to">To: Imperial</label><select id="weight-to" class="form-select" name="to_unit">{% for unit in units %}<option value="{{ unit }}" data-system="{{ unit_systems[unit] }}" {% if unit == to_unit %}selected{% endif %}>{{ unit|title }}</option>{% endfor %}</select></div>
+            </div>
+            <button class="btn btn-primary w-100 mt-4" type="submit">Convert weight</button>
+        </form>
+        {% if result %}<div class="alert alert-success mt-4 mb-0"><strong>{{ result }}</strong></div>{% endif %}
+        {% if error %}<div class="alert alert-danger mt-4 mb-0">{{ error }}</div>{% endif %}
+    </div></div>
+</div></div>
+{% endblock %}
