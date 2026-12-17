@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}VitalTrack | Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 text-center">
+    <p class="text-accent text-uppercase fw-bold">Simple habits. Clear progress.</p>
+    <h1 class="display-4 fw-bold">VitalTrack</h1>
+    <p class="lead mb-4">A health organizer made with ChatGPT Codex for Connor A.'s Capstone Project in CIS 2020</p>
+    <a class="btn btn-accent btn-lg px-4" href="{{ url_for('bmi') }}">Get started</a>
+</section>
+<div class="row g-4 mt-4">
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">Understand your BMI</h2><p class="small-muted mb-0">Get a quick estimate and see where it lands on a simple range.</p></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">Set a goal</h2><p class="small-muted mb-0">Explore a calorie target and a muscle-building protein range.</p></div></div>
+    <div class="col-md-4"><div class="card h-100 p-4"><h2 class="h5">Track the week</h2><p class="small-muted mb-0">Record calories and notes as your routine develops.</p></div></div>
+</div>
+{% endblock %}

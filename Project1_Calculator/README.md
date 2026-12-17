@@ -1,6 +1,6 @@
 # Metric Mixer
 
-Metric Mixer is a small beginner-friendly Flask website for converting measurements. The default page is a cooking converter for ingredient-based grams, milliliters, cups, tablespoons, and teaspoons; a separate weight page handles general weight conversions. The navigation also includes length and temperature converters. Each page has dropdowns for the input and output units, a switch arrow to swap them, and a form that sends the value to Flask for calculation.
+Metric Mixer is a small beginner-friendly Flask website for converting measurements. The home page introduces the project, while the cooking page converts ingredient-based grams, milliliters, cups, tablespoons, and teaspoons. A separate weight page handles general weight conversions, and the navigation also includes length and temperature converters. Each converter page has dropdowns for the input and output units, a switch arrow to swap them, and a form that sends the value to Flask for calculation.
 
 ## How it works
 

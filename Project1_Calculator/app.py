@@ -76,8 +76,13 @@ def format_kitchen_fraction(number, unit):
     return f"About {approximation} {unit}"
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/")
 def index():
+    return render_template("home.html")
+
+
+@app.route("/cooking", methods=["GET", "POST"])
+def cooking():
     result = None
     error = None
     value = request.form.get("value", "")

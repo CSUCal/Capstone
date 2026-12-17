@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Metric Mixer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center text-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5">
+                <h1 class="display-5 fw-bold">Metric Mixer</h1>
+                <p class="lead mt-4">A unit converter made with ChatGPT Codex for Connor A.'s Capstone Project in CIS 2020</p>
+                <a class="btn btn-primary mt-3" href="{{ url_for('cooking') }}">Start converting</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
